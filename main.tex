@@ -1,10 +1,3 @@
-%-------------------------
-% Resume in Latex
-% Author : Jake Gutierrez
-% Based off of: https://github.com/sb2nov/resume
-% License : MIT
-%------------------------
-
 \documentclass[letterpaper,11pt]{article}
 
 \usepackage{latexsym}
@@ -19,24 +12,14 @@
 \usepackage{fancyhdr}
 \usepackage[english]{babel}
 \usepackage{tabularx}
+\usepackage{etoolbox}
 \input{glyphtounicode}
 
-% Computer Modern has no bold small caps shape; silently fall back to bold
-% upright instead of emitting "Font shape `OT1/cmr/bx/sc' undefined".
 \DeclareFontShape{OT1}{cmr}{bx}{sc}{<->ssub * cmr/bx/n}{}
 
-
-%----------FONT OPTIONS----------
-% sans-serif
-% \usepackage[sfdefault]{FiraSans}
-% \usepackage[sfdefault]{roboto}
-% \usepackage[sfdefault]{noto-sans}
-% \usepackage[default]{sourcesanspro}
-
-% serif
-% \usepackage{CormorantGaramond}
-% \usepackage{charter}
-
+% Set language
+\newcommand{\cvlang}{es}
+\ifdefstring{\cvlang}{es}{\input{i18n/es.tex}}{\input{i18n/en.tex}}
 
 \pagestyle{fancy}
 \fancyhf{} % clear all header and footer fields
@@ -112,11 +95,6 @@
 \begin{document}
 
 %----------HEADING----------
-% \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
-%   \textbf{\href{http://sourabhbajaj.com/}{\Large Sourabh Bajaj}} & Email : \href{mailto:sourabh@sourabhbajaj.com}{sourabh@sourabhbajaj.com}\\
-%   \href{http://sourabhbajaj.com/}{http://www.sourabhbajaj.com} & Mobile : +1-123-456-7890 \\
-% \end{tabular*}
-
 \begin{center}
     \textbf{\Huge \scshape Brahian Arias} \\ \vspace{1pt}
     \small +57 300 396 75 22 $|$ \href{mailto:hello@arias.systems}{\underline{hello@arias.systems}} $|$ 
@@ -124,83 +102,73 @@
     \href{https://github.com/aquelaronte}{\underline{github.com/aquelaronte}}
 \end{center}
 
-\section{Resumen}
-  Desarrollador Backend con 2+ años diseñando y escalando microservicios en Go y TypeScript sobre GCP, con experiencia llevando arquitecturas de alto acoplamiento a Clean Architecture en sistemas de pago y datos en producción. Enfocado en reducir latencia, costos de infraestructura y deuda técnica en bases de código heredadas.
+\section{\summaryHeader}
+  \summaryContent
 
 
 %-----------EDUCATION-----------
-\section{Educación}
+\section{\educationHeader}
   \resumeSubHeadingListStart
     \resumeSubheading
-      {Institución Universitaria Pascual Bravo}{Medellín, Colombia}
-      {Técnico Auxiliar Laboral en Desarrollo de Software}{Enero 2022 -- Diciembre 2023}
+      {Institución Universitaria Pascual Bravo}{\educationPascualLocation}
+      {\educationPascualDegree}{\educationPascualDate}
     \resumeSubheading
-      {University of the People}{Online}
-      {Bachelor of Science, Computer Science}{Junio. 2025 -- Actual}
+      {University of the People}{\educationUopeopleLocation}
+      {\educationUopeopleDegree}{\educationUopeopleDate}
   \resumeSubHeadingListEnd
 
 
 %-----------EXPERIENCE-----------
-\section{Experiencia}
+\section{\experienceHeader}
   \resumeSubHeadingListStart
   \resumeSubheading
-    {Byte4Bit — MatchLatin}{Medellín, Colombia (Remoto)}
-    {Consultor de Software, Cloud \& Backend}{Feb 2025 -- Sep 2025}
+    {Byte4Bit — MatchLatin}{\experienceByteMatchlatinLocation}
+    {\experienceByteMatchlatinJob}{\experienceByteMatchlatinDate}
     \resumeItemListStart
-      \resumeItem{Diseñé una arquitectura RAG con OpenAI y MongoDB Atlas Vector Search para un chatbot conversacional dentro de la plataforma de citas, gestionando contexto y estado de conversación por usuario}
-      \resumeItem{Migré microservicios en Cloud Run de Express a Hono con limpieza de dependencias, reduciendo el cold start de 2.5s a 0.8s (68\%).}
-      \resumeItem{Implementé el módulo de e-commerce desde cero con Next.js y Go, integrando la pasarela de pagos Wompi.}
-      \resumeItem{Estandaricé la infraestructura con Terraform, eliminando discrepancias entre entornos de staging y producción.}
+      \resumeItem{\experienceByteMatchlatinFirstBullet}
+      \resumeItem{\experienceByteMatchlatinSecondBullet}
+      \resumeItem{\experienceByteMatchlatinThirdBullet}
+      \resumeItem{\experienceByteMatchlatinFourthBullet}
     \resumeItemListEnd
 
   \resumeSubheading
-    {Byte4Bit — ToLinkMe}{Medellín, Colombia (Remoto)}
-    {Consultor de Software, DevOps \& Cloud}{Mar 2025 -- Jul 2025}
+    {Byte4Bit — ToLinkMe}{\experienceByteTolinkmeLocation}
+    {\experienceByteTolinkmeJob}{\experienceByteTolinkmeDate}
     \resumeItemListStart
-      \resumeItem{Reestructuré el esquema de base de datos y optimicé consultas de métricas en tiempo real ejecutadas directamente sobre PostgreSQL, reduciendo el tiempo de respuesta de 30s a 12s (60\%).}
-      \resumeItem{Diseñé un motor de monitoreo en tiempo real con Socket.io y Redis para detección instantánea de actividad de usuarios.}
-      \resumeItem{Reduje el tiempo de build de CI/CD en GitHub Actions en 88\% para cliente (10min a 2.2min) y 30\% para servidor (5min a 3.5min) mediante estrategias de cacheo.}
-      \resumeItem{Corregí el módulo de pagos de Stripe, resolviendo fallos en el webhook de notificaciones y optimizando la consulta de histórico de pagos.}
-    \resumeItemListEnd    
-% -----------Multiple Positions Heading-----------
-%    \resumeSubSubheading
-%     {Software Engineer I}{Oct 2014 - Sep 2016}
-%     \resumeItemListStart
-%        \resumeItem{Apache Beam}
-%          {Apache Beam is a unified model for defining both batch and streaming data-parallel processing pipelines}
-%     \resumeItemListEnd
-%    \resumeSubHeadingListEnd
-%-------------------------------------------
-
+      \resumeItem{\experienceByteTolinkmeFirstBullet}
+      \resumeItem{\experienceByteTolinkmeSecondBullet}
+      \resumeItem{\experienceByteTolinkmeThirdBullet}
+      \resumeItem{\experienceByteTolinkmeFourthBullet}
+    \resumeItemListEnd
   \resumeSubHeadingListEnd
 
 
 %-----------PROJECTS-----------
-\section{Proyectos}
+\section{\projectsHeader}
     \resumeSubHeadingListStart
       \resumeProjectHeading
           {\textbf{Dayvent} $|$ \emph{Go, GCP, PostgreSQL, Docker}}{2026}
           \resumeItemListStart
-            \resumeItem{Arquitecté un sistema POS SaaS multi-tenant para negocios de alimentos, con aislamiento de datos vía Row-Level Security en PostgreSQL.}
-            \resumeItem{Implementé comunicación tipada frontend-backend con Connect RPC sobre Buf/BSR, eliminando desincronización de contratos entre Go y TypeScript.}
+            \resumeItem{\projectDayventFirstBullet}
+            \resumeItem{\projectDayventSecondBullet}
           \resumeItemListEnd
       \resumeProjectHeading
           {\textbf{Ice Wear Store} $|$ \emph{Python, Qdrant, OpenAI, Gemini}}{2026}
           \resumeItemListStart
-            \resumeItem{Diseñé un motor de búsqueda de catálogo con embeddings duales en Qdrant (semántico vía OpenAI, visual vía Gemini), permitiendo encontrar prendas exactas a partir de texto o imágenes de redes sociales.}
-            \resumeItem{Desacoplé el contexto del LLM de los datos sensibles del catálogo mediante un sistema de referencias indexadas, resolviendo stock e imágenes en tiempo real sin exponerlos al modelo.}
+            \resumeItem{\projectIcewearFirstBullet}
+            \resumeItem{\projectIcewearSecondBullet}
           \resumeItemListEnd
     \resumeSubHeadingListEnd
 
 
 %
 %-----------PROGRAMMING SKILLS-----------
-\section{Habilidades Técnicas}
+\section{\skillsHeader}
  \begin{itemize}[leftmargin=0.15in, label={}]
     \small{\item{
-     \textbf{Lenguajes}{: Go, Python, Java, SQL (Postgres), JavaScript, HTML/CSS} \\
-     \textbf{Frameworks}{: Fiber, Spring, React, Node.js, FastAPI, JUnit} \\
-     \textbf{Herramientas de desarrollo}{: Git, Docker, Google Cloud Platform, Amazon Web Services, Kafka, Kubernetes} \\
+     \textbf{\skillsLanguagesLabel}{: Go, Python, Java, SQL (Postgres), JavaScript, HTML/CSS} \\
+     \textbf{\skillsFrameworksLabel}{: Fiber, Spring, React, Node.js, FastAPI, JUnit} \\
+     \textbf{\skillsToolsLabel}{: Git, Docker, Google Cloud Platform, Amazon Web Services, Kafka, Kubernetes} \\
     }}
  \end{itemize}
 
