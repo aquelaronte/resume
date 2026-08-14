@@ -1,5 +1,8 @@
 {
-    "description": "I am a software developer with over two years of experience. My formal work experience is full-stack, but my focus is on infrastructure, backend, and artificial intelligence.\n\nI am a very good team player, I enjoy teaching, and I have a passion for pedagogy. Therefore, I like to guide my colleagues and take on leadership roles.\n\nI can take responsibility for codebases and understand the project from a business perspective. I have the judgment to identify when a feature might be useful and when it might not, and I can critically discuss the project's pace.\n\nDespite my diverse skills, I primarily work with the following technologies:\n\n- Cloud: ACME Cloud\n- Backend: Go, Python, and NodeJS\n- Frontend: React\n- Databases: PostgreSQL, MySQL, and MongoDB\n- Tools: Docker",
+    "user": {
+        "name": "John Doe",
+        "description": "I am a software developer with over two years of experience. My formal work experience is full-stack, but my focus is on infrastructure, backend, and artificial intelligence.\n\nI am a very good team player, I enjoy teaching, and I have a passion for pedagogy. Therefore, I like to guide my colleagues and take on leadership roles.\n\nI can take responsibility for codebases and understand the project from a business perspective. I have the judgment to identify when a feature might be useful and when it might not, and I can critically discuss the project's pace.\n\nDespite my diverse skills, I primarily work with the following technologies:\n\n- Cloud: ACME Cloud\n- Backend: Go, Python, and NodeJS\n- Frontend: React\n- Databases: PostgreSQL, MySQL, and MongoDB\n- Tools: Docker"
+    },
     "skills": {
         "languages": [
             "Go",

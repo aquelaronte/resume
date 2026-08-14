@@ -4,3 +4,4 @@ main.*
 generated
 .venv
 user_facts.json
+__pycache__

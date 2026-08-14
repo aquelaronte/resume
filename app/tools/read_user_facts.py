@@ -6,12 +6,40 @@ from langchain.tools import tool
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from app.models.experience import Experience
+from app.models.experience import Experience, Feat
 from app.models.project import Project
 from app.models.skill import Skill
+from app.models.user_data import UserData
 
 with open("user_facts.json", "r", encoding="utf-8") as f:
     USER_DATA = json.load(f)
+
+
+def _normalize_feat(feat: dict) -> Feat:
+    return {
+        "domain": feat.get("domain", ""),
+        "technologies": feat.get("technologies", feat.get("platforms", [])),
+        "impact_type": feat.get(
+            "impact_type", feat.get("impact_Type", feat.get("metric_type", ""))
+        ),
+        "metric": feat.get("metric", ""),
+        "description": feat.get("description", feat.get("metric", "")),
+        "scope": feat.get("scope", ""),
+    }
+
+
+def _normalize_experience(exp: dict) -> Experience:
+    exp = dict(exp)
+    exp["feats"] = [_normalize_feat(f) for f in exp.get("feats", [])]
+    exp.setdefault("description", "")
+    return exp
+
+
+def _normalize_project(proj: dict) -> Project:
+    proj = dict(proj)
+    proj.setdefault("feats", [])
+    proj.setdefault("description", "")
+    return proj
 
 
 @tool
@@ -22,7 +50,7 @@ def read_user_projects() -> list[Project]:
     if not isinstance(projects, list):
         raise Exception("invalid projects data")
 
-    return projects
+    return [_normalize_project(p) for p in projects]
 
 
 @tool
@@ -51,17 +79,17 @@ def read_user_experience() -> list[Experience]:
     if not isinstance(experiences, list):
         raise Exception("invalid experience data")
 
-    return experiences
+    return [_normalize_experience(e) for e in experiences]
 
 
 @tool
-def read_user_description() -> str:
+def read_user_data() -> UserData:
     """Read the user's short professional description."""
-    return USER_DATA.get("description", "")
+    return USER_DATA.get("user", {})
 
 
 if __name__ == "__main__":
-    print("description:", read_user_description.invoke({}))
+    print("user data:", read_user_data.invoke({}))
     print("projects:", read_user_projects.invoke({}))
     print("skills:", read_user_skills.invoke({}))
     print("experience:", read_user_experience.invoke({}))
