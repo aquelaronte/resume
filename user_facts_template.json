@@ -1,0 +1,337 @@
+{
+    "description": "I am a software developer with over two years of experience. My formal work experience is full-stack, but my focus is on infrastructure, backend, and artificial intelligence.\n\nI am a very good team player, I enjoy teaching, and I have a passion for pedagogy. Therefore, I like to guide my colleagues and take on leadership roles.\n\nI can take responsibility for codebases and understand the project from a business perspective. I have the judgment to identify when a feature might be useful and when it might not, and I can critically discuss the project's pace.\n\nDespite my diverse skills, I primarily work with the following technologies:\n\n- Cloud: ACME Cloud\n- Backend: Go, Python, and NodeJS\n- Frontend: React\n- Databases: PostgreSQL, MySQL, and MongoDB\n- Tools: Docker",
+    "skills": {
+        "languages": [
+            "Go",
+            "Python",
+            "Java",
+            "SQL",
+            "Javascript",
+            "HTML/CSS"
+        ],
+        "frameworks": [
+            "Fiber",
+            "Spring",
+            "React",
+            "Node.js",
+            "FastAPI",
+            "LangChain",
+            "LangGraph"
+        ],
+        "tools": [
+            "Git (required)",
+            "Docker (required)",
+            "ACME Cloud (required)",
+            "ACME Web Services",
+            "Kafka",
+            "Kubernetes",
+            "ACME AI SDK",
+            "ACME GenAI SDK"
+        ],
+        "human_languages": [
+            "Spanish (native)",
+            "English (B2)"
+        ]
+    },
+    "experience": [
+        {
+            "company_name": "ACME",
+            "company_description": "ACME is a software consulting company from Medellín, Colombia dedicated to developing products for clients and its own products.",
+            "description": "I joined ACME at 17, starting my software development career very early. I began as a mobile developer for a Flutter app that I had to rebuild from scratch.\n\nOver time, I climbed the ladder within the company until I became a full-stack developer, the role I held the longest.\n\nAt ACME, I participated in several projects, both internal and for clients. These included:\n\n- ACME Store (POS/CRM/ERP): This was an internal project where I started as a mobile developer, then moved to full-stack, primarily focusing on frontend, but also incorporating backend and cloud development.\n\n- ACME Dating (dating app): I built this project entirely on my own. It's currently inactive due to internal company reasons. My role encompassed everything from design to infrastructure and the entire codebase.\n\n- ACME Pay (payments app): I managed the frontend development, migrating a deprecated codebase. I also handled part of the cloud infrastructure and the entire microservices gateway using GraphQL.\n\n- ACME Audit (US policy auditing): I migrated the deprecated codebase, rebuilding it from scratch, including both backend and frontend, architecture, and cloud. I refocused the business, equipping it with features it previously lacked, necessary for the new business direction. I was also fully responsible for the four frontends, the GraphQL gateway, migrations from the previous database, and the CRUD and policy analysis microservices based on artificial intelligence and simple statistics.\n\n- ACME Links (links app): This project was already built. My task was to take over the project and deploy it on a new ACME Cloud account. I was responsible for the CI/CD pipeline, all the infrastructure, databases, and migrations. And normalize the database because it was quite slow.\n\n- ACME Foundation (partner): I was in charge of migrating the entire ACME Azure infrastructure to ACME Cloud to reduce costs. Previously, they were deploying manually, connecting to the machine and performing the entire code migration manually. I integrated a CI/CD pipeline, migrated the entire infrastructure, and greatly improved scalability because the project was crashing several times a day and resetting was manual. With Kubernetes and Docker, I was able to create replicas, manage deployments with containers instead of installing dependencies on the system, and automatically restart failed replicas. Operating costs decreased significantly compared to before, when they had a large machine running the entire application.",
+            "start_date": "January 2020",
+            "end_date": "December 2022",
+            "feats": [
+                {
+                    "scope": "ACME Store",
+                    "domain": "Mobile Architecture",
+                    "technologies": [
+                        "Flutter",
+                        "Dart",
+                        "Clean Architecture"
+                    ],
+                    "impact_type": "System Uptime & Stability",
+                    "metric": "0% to 100% Operational Status",
+                    "description": "Rebuilt an inoperable mobile app from scratch using Flutter and Clean Architecture, stabilizing core KPIs and reaching 100% operational uptime by removing technical debt."
+                },
+                {
+                    "scope": "ACME Store",
+                    "domain": "Mobile DevOps / Growth",
+                    "platforms": [
+                        "ACME Store",
+                        "ACME App Store"
+                    ],
+                    "impact_type": "User Growth",
+                    "metric": "0 to 100+ Active Users",
+                    "description": "Scaled active user base from 0 to 100+ active users by leading end-to-end publishing workflows on ACME Store and ACME App Store, including verification and compliance."
+                },
+                {
+                    "scope": "ACME Store",
+                    "domain": "Fintech / Native Mobile",
+                    "technologies": [
+                        "Flutter",
+                        "Kotlin",
+                        "NFC",
+                        "POS Integration"
+                    ],
+                    "impact_type": "Latency Reduction",
+                    "metric": "-80% Processing Time (15s -> 3s)",
+                    "description": "Reduced payment processing time by 80% (from 15s to 3s) by engineering custom Kotlin plugins for Flutter to integrate native contactless NFC payments across mobile devices and partner POS terminals."
+                },
+                {
+                    "scope": "ACME Store",
+                    "domain": "DevOps / Automation",
+                    "technologies": [
+                        "GitHub Actions",
+                        "Fastlane",
+                        "CI/CD"
+                    ],
+                    "impact_type": "Deployment Efficiency",
+                    "metric": "-57% Release Time (35m -> 15m)",
+                    "description": "Decreased application release deployment time by 57% (from 35m to 15m) by implementing an automated CI/CD pipeline using GitHub Actions and Fastlane."
+                },
+                {
+                    "scope": "ACME Store",
+                    "domain": "Video Engineering / IoT",
+                    "technologies": [
+                        "Flutter",
+                        "Kotlin",
+                        "Swift",
+                        "IP Security Cameras",
+                        "Network Protocols"
+                    ],
+                    "impact_type": "Performance & Latency",
+                    "metric": "<600ms Latency & Zero Dropouts",
+                    "description": "Delivered high-fidelity live video streaming with <600ms latency and zero stream drops by developing a native Kotlin and Swift port-detection module integrating IP security cameras with Flutter."
+                },
+                {
+                    "scope": "ACME Dating",
+                    "domain": "AI Engineering / Serverless Systems",
+                    "technologies": [
+                        "Python",
+                        "LangChain",
+                        "ACME AI",
+                        "Redis",
+                        "ACME Cloud Run",
+                        "Serverless"
+                    ],
+                    "impact_type": "Operational Efficiency & Response Time",
+                    "metric": "Cut response times",
+                    "description": "Engineered an autonomous AI customer support agent using Python, LangChain, and ACME AI, improving response efficiency through a Redis queue worker simulating human work/rest cycles on ACME Cloud Run."
+                },
+                {
+                    "scope": "ACME Dating",
+                    "domain": "Technical Product Ownership / Requirements Engineering",
+                    "technologies": [
+                        "Stakeholder Management",
+                        "Requirements Gathering",
+                        "Product Discovery"
+                    ],
+                    "impact_Type": "Project Governance & Scope Compliance",
+                    "metric": "Achieved 95% on-time feature delivery",
+                    "description": "Led technical discovery and requirements gathering with key stakeholders, delivering 95% of scope on schedule by translating business goals into structured architecture roadmaps."
+                },
+                {
+                    "scope": "ACME Dating",
+                    "domain": "Fintech / Microservices Architecture",
+                    "technologies": [
+                        "Go (Golang)",
+                        "ACME Pay API",
+                        "ACME Cloud Run",
+                        "ACME Cloud Scheduler"
+                    ],
+                    "metric_type": "Payment Collection Automation & Success Rate",
+                    "metric": "Automated monthly recurring revenue with 98% billing success",
+                    "description": "Automated monthly subscription billing by engineering a Go (Golang) microservice integrated with ACME Pay, achieving a 98% collection success rate via ACME Cloud Scheduler on ACME Cloud Run."
+                },
+                {
+                    "scope": "ACME Dating",
+                    "domain": "Database Engineering / Backend Development",
+                    "technologies": [
+                        "ACME DB",
+                        "PostgreSQL",
+                        "Database Design",
+                        "Row Level Security (RLS)"
+                    ],
+                    "metric_type": "Data Throughput & Query Latency",
+                    "metric": "Supported +20k daily operations with <40ms average query latency"
+                },
+                {
+                    "scope": "ACME Pay",
+                    "domain": "Cloud Infrastructure / DevOps & Serverless Architecture",
+                    "technologies": [
+                        "ACME AppSync",
+                        "GraphQL",
+                        "ACME Lambda",
+                        "Terraform",
+                        "GitHub Actions",
+                        "CI/CD",
+                        "Infrastructure as Code (IaC)"
+                    ],
+                    "metric_type": "Deployment Automation Efficiency & API Throughput",
+                    "metric": "Automated IaC deployment pipelines for 400+ GraphQL resolvers, reducing deployment overhead by 70%"
+                },
+                {
+                    "scope": "ACME Audit",
+                    "domain": "Backend Engineering / Cloud & DevOps",
+                    "technologies": [
+                        "Node.js",
+                        "GraphQL",
+                        "Apollo Server",
+                        "ACME Cloud Pub/Sub",
+                        "Terraform",
+                        "GitHub Actions",
+                        "CI/CD"
+                    ],
+                    "metric_type": "Real-Time Streaming Throughput & Deployment Speed",
+                    "metric": "Handled 10k+ concurrent real-time subscriptions with <100ms event latency"
+                },
+                {
+                    "scope": "ACME Audit",
+                    "domain": "Backend Microservices / Database Design",
+                    "technologies": [
+                        "Node.js",
+                        "Express.js",
+                        "MongoDB",
+                        "REST APIs",
+                        "Microservices"
+                    ],
+                    "metric_type": "API Throughput & Query Latency",
+                    "metric": "Served 500k+ daily transactions with 99.9% uptime and <50ms query times"
+                },
+                {
+                    "scope": "ACME Audit",
+                    "domain": "AI Integration / B2B Domain Automation",
+                    "technologies": [
+                        "Python / Node.js",
+                        "AI Integration",
+                        "Payroll Integrations",
+                        "Data Normalization"
+                    ],
+                    "metric_type": "Workflow Automation & Data Processing Accuracy",
+                    "metric": "Reduced policy audit times by 84%",
+                    "description": "Automated policy expiration detection and renewal workflows by engineering an AI-driven microservice, reducing manual verification time by 84% while integrating heterogeneous payroll provider formats."
+                },
+                {
+                    "scope": "ACME Foundation",
+                    "domain": "Cloud Migration / FinOps",
+                    "technologies": [
+                        "ACME Azure",
+                        "ACME Cloud",
+                        "Cloud Infrastructure"
+                    ],
+                    "metric_type": "Cost Reduction / FinOps Optimization",
+                    "metric": "-60% monthly cloud spending ($3000 to $1200/mo)",
+                    "description": "Reduced monthly cloud infrastructure costs by 60% (from $3,000 down to $1,200/month) by leading and executing a full-scale migration from ACME Azure to ACME Cloud with zero service disruption."
+                },
+                {
+                    "scope": "ACME Foundation",
+                    "domain": "Containerization / Software Delivery",
+                    "technologies": [
+                        "Docker",
+                        "Angular",
+                        "Express.js",
+                        "MongoDB"
+                    ],
+                    "metric_type": "Environment Standardization / DX",
+                    "metric": "100% codebase containerization across frontend and backend",
+                    "description": "Containerized full-stack application codebases (Angular, Express.js, MongoDB) using Docker, eliminating environment discrepancies and reducing developer setup time"
+                },
+                {
+                    "scope": "ACME Foundation",
+                    "domain": "DevOps / SRE & Orchestration",
+                    "technologies": [
+                        "Kubernetes",
+                        "Terraform",
+                        "GitHub Actions",
+                        "CI/CD",
+                        "Infrastructure as Code (IaC)"
+                    ],
+                    "metric_type": "System Uptime & Deployment Automation",
+                    "metric": "+29% Uptime gain (70% to 99%) & zero manual restarts",
+                    "description": "Increased system availability from 70% to 99% uptime by replacing manual deployments with an automated CI/CD pipeline using GitHub Actions, Terraform, and Kubernetes pod replicas with self-healing capabilities."
+                },
+                {
+                    "scope": "ACME Links",
+                    "domain": "Database Engineering / Performance Optimization",
+                    "technologies": [
+                        "SQL",
+                        "Database Design",
+                        "Code Refactoring",
+                        "Indexing"
+                    ],
+                    "metric_type": "Query Performance / Execution Time",
+                    "metric": "-63% execution time (30s to 11s)",
+                    "description": "Decreased database execution time by 63% (from 30s down to 11s) for metrics by implementing new data indexes, normalizing schema columns, and refactoring source code."
+                },
+                {
+                    "scope": "ACME Links",
+                    "domain": "Backend Engineering / Real-Time Systems",
+                    "technologies": [
+                        "Go (Golang)",
+                        "WebSockets",
+                        "Microservices",
+                        "Real-time Streaming"
+                    ],
+                    "metric_type": "System Latency & Concurrency",
+                    "metric": "<240ms latency for real-time monitoring",
+                    "description": "Engineered a real-time user monitoring microservice using Go (Golang) and WebSockets, tracking 30.000+ concurrent active visitors while maintaining ultra-low latency of <340ms."
+                },
+                {
+                    "scope": "ACME Links",
+                    "domain": "DevOps / Release Engineering",
+                    "technologies": [
+                        "GitHub Actions",
+                        "Terraform",
+                        "CI/CD",
+                        "Caching Strategies",
+                        "Infrastructure as Code (IaC)"
+                    ],
+                    "metric_type": "Build Velocity & Pipeline Optimization",
+                    "metric": "-60% build time (5m to 2m) & fully automated releases",
+                    "description": "Reduced application build times by 60% (from 5m to 2m) by replacing manual deployments with automated CI/CD pipelines via GitHub Actions and Terraform, implementing advanced dependency caching."
+                }
+            ]
+        }
+    ],
+    "projects": [
+        {
+            "project_name": "ACME Store",
+            "time": "2022",
+            "skills": [
+                "React",
+                "Python",
+                "Go",
+                "OpenAPI",
+                "ACME AI SDK"
+            ],
+            "description": "An AI chatbot for streetwear shopping. It ingests the public catalogs of two brands — ACME Brand (acme.example) and ACME Store (acme.example) — and lets users browse and ask for product recommendations through a conversational assistant that understands both text and images. Ask it \"show me a black oversized tee under $40\" or drop in a photo of an outfit you like, and it answers with real items from the crawled collections.",
+            "feats": [
+                "Image recognition is 100% accurate when using images from the same catalog and 80% accurate when using other photos."
+            ]
+        },
+        {
+            "project_name": "ACME Redis Clone",
+            "time": "2022",
+            "skills": [
+                "Go",
+                "Systems design",
+                "Redis"
+            ],
+            "description": "A minimal Redis-compatible server written in Go from scratch — no third-party dependencies. It speaks the RESP2 protocol over TCP on port 6379, so any Redis client (redis-cli, go-redis, ioredis, etc.) can connect to it.",
+            "feats": [
+                "Engineered a high-performance Redis-compatible in-memory database in Go from scratch, achieving sub-10ns read latency (6.8ns/op) and zero memory allocations (0 B/op) by building a custom RESP2 parser and optimized concurrency models.",
+                "Engineered an ultra-lightweight, dependency-free Redis-compatible server in Go, achieving a 3.2 MB binary footprint and sub-10ns read latency by relying exclusively on Go's native standard library for networking, RESP2 parsing, and concurrency."
+            ]
+        },
+        {
+            "project_name": "ACME SaaS",
+            "time": "2022",
+            "skills": [
+                "Go",
+                "gRPC",
+                "ACME Cloud"
+            ],
+            "description": "Architected and launched ACME SaaS, a SaaS restaurant operating system that centralizes real-time orders, inventory, and electronic invoicing, by engineering a Go and gRPC serverless architecture on ACME Cloud Run."
+        }
+    ]
+}

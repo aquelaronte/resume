@@ -1,25 +1,7 @@
 {
-  "latex-workshop.latex.tools": [
-    {
-      "name": "latexmk",
-      "command": "latexmk",
-      "args": [
-        "-pdf",
-        "-interaction=nonstopmode",
-        "-synctex=1",
-        "%DOC%"
-      ]
-    }
-  ],
-  "latex-workshop.latex.recipes": [
-    {
-      "name": "latexmk",
-      "tools": ["latexmk"]
-    }
-  ],
-  "latex-workshop.view.pdf.viewer": "tab",
   "[python]": {
-    "editor.defaultFormatter": "ms-python.black-formatter"
+    "editor.defaultFormatter": "ms-python.black-formatter",
+    "editor.formatOnSave": true,
   },
-  "editor.formatOnSave": true
+  "latex-workshop.latex.autoBuild.run": "never"
 }

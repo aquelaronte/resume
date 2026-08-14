@@ -1,3 +1,6 @@
+main.*
 !main.tex
 !main.py
 generated
+.venv
+user_facts.json
