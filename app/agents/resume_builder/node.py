@@ -38,7 +38,6 @@ def resume_builder_node(state: ExecutionState) -> dict[str, Any]:
 
     return {
         "generated_cv": generated_cv,
-
         # Reset state
         "should_retry": False,
         "reviewer_feedback": None,

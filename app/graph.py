@@ -15,41 +15,42 @@ graph_builder.add_node(ExecutionNode.REVIEWER.value, reviewer_node)
 graph_builder.set_entry_point(ExecutionNode.RESUME_BUILDER.value)
 graph_builder.add_edge(ExecutionNode.RESUME_BUILDER.value, ExecutionNode.ATS.value)
 
+
 # ATS score check
 # Comes back to resume_builder if score is low
 def ats_score_check(state: ExecutionState):
-    if state['ats_score'] is None:
+    if state["ats_score"] is None:
         return "next"
 
-    if state['ats_score'] < 0.7:
+    if state["ats_score"] < 0.7:
         return "return"
 
     return "next"
+
 
 graph_builder.add_conditional_edges(
     ExecutionNode.ATS.value,
     ats_score_check,
     {
         "next": ExecutionNode.REVIEWER.value,
-        "return": ExecutionNode.RESUME_BUILDER.value
-    }
+        "return": ExecutionNode.RESUME_BUILDER.value,
+    },
 )
+
 
 # Check reviewer feedback
 # Comes back to resume_builder if feedback rejects CV
 def reviewer_check(state: ExecutionState):
-    if state['should_retry']:
+    if state["should_retry"]:
         return "return"
 
     return "ok"
 
+
 graph_builder.add_conditional_edges(
     ExecutionNode.REVIEWER.value,
     reviewer_check,
-    {
-        "ok": END,
-        "return": ExecutionNode.RESUME_BUILDER.value
-    }
+    {"ok": END, "return": ExecutionNode.RESUME_BUILDER.value},
 )
 
 graph = graph_builder.compile()

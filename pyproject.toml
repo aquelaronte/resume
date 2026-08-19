@@ -17,3 +17,13 @@ dependencies = [
 dev = [
     "black>=26.5.1",
 ]
+
+[tool.black]
+target-version = ["py314"]
+extend-exclude = '''
+(
+  ^static/ |
+  uv\.lock |
+  __pycache__/
+)
+'''

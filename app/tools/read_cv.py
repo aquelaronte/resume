@@ -28,7 +28,6 @@ def read_cv(cv_path: str):
 
     return cv_text
 
+
 if __name__ == "__main__":
-    print(read_cv.invoke({
-        "cv_path": "generated/test/cv_2026-08-19.pdf"
-    }))
+    print(read_cv.invoke({"cv_path": "generated/test/cv_2026-08-19.pdf"}))
