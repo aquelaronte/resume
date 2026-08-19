@@ -1,5 +1,8 @@
+from app.tui.app import ChatApp
+
+
 def main():
-    print("Hello from resume!")
+    ChatApp().run()
 
 
 if __name__ == "__main__":
