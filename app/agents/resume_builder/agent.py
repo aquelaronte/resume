@@ -81,7 +81,6 @@ resume_builder_agent = create_agent(
         model="o4-mini",
     ),
     system_prompt=SYSTEM_PROMPT,
-    checkpointer=InMemorySaver(),
     tools=[
         generate_cv,
         get_user_data,
