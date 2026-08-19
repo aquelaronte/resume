@@ -8,7 +8,7 @@ def build_resume_builder_prompt(state: ExecutionState) -> str:
         return (
             "The CV you generated for the job posting was reviewed and needs revision.\n\n"
             f"##Job posting:\n{job_posting}\n\n"
-            f"##Reviewer feedback:\n{state['reviewer_feedback']}\n\n"
+            f"##Reviewer feedback:\n{state['suggestions']}\n\n"
             f"##Previous CV path: {state['generated_cv']}\n\n"
             f"##Previous ATS score: {state['ats_score']} / 1.0\n\n"
             "Regenerate a tailored CV that addresses every point in the feedback."

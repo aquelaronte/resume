@@ -14,4 +14,6 @@ class ExecutionState(TypedDict):
     missing_keywords: list[str] | None  # list of missing keywords
 
     # Reviewer
-    reviewer_feedback: str | None  # Reviewer agent feedback instructions
+    suggestions: list[str] | None
+    issues: list[str] | None
+    overall_quality: str | None
