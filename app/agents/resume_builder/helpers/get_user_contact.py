@@ -19,6 +19,6 @@ def get_user_contact() -> UserContact:
             "github": user_data["user"]["github"],
             "linkedin": user_data["user"]["linkedin"],
             "phone": user_data["user"]["phone"],
-            "email": user_data['user']['email']
+            "email": user_data["user"]["email"],
         }
     )

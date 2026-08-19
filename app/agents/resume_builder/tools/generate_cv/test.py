@@ -1,7 +1,6 @@
 from .models.cv import Cv
 from .tool import generate_cv
 
-
 _TEST_CV: Cv = {
     "name": "Test Person",
     "summary": "A sample summary used to smoke-test CV generation.",
