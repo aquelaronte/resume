@@ -23,6 +23,9 @@ def escape(text: str) -> str:
     return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
+_VERTICAL_BAR = "<font name='Helvetica-Bold'>|</font>"
+
+
 def _link_display(url: str) -> str:
     text = re.sub(r"^https?://", "", url)
     text = re.sub(r"^www\.", "", text)
@@ -74,7 +77,7 @@ def _contact_para(layout: CvLayout) -> Optional[Paragraph]:
         parts.append(f'<a href="{github}"><u>{escape(_link_display(github))}</u></a>')
     if not parts:
         return None
-    return Paragraph(" | ".join(parts), layout.contact)
+    return Paragraph(f" {_VERTICAL_BAR} ".join(parts), layout.contact)
 
 
 def header_block(layout: CvLayout, cv: Cv) -> Flowable:
@@ -144,4 +147,4 @@ def human_language_line(skills: list[str]) -> str:
             parts.append(f"<b>{escape(label)}</b>: {escape(level)}")
         else:
             parts.append(escape(s))
-    return " | ".join(parts)
+    return f" {_VERTICAL_BAR} ".join(parts)

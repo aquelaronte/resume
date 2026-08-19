@@ -9,6 +9,7 @@ from app.agents.resume_builder.tools.generate_cv.models.cv import (
 )
 
 from .blocks import (
+    _VERTICAL_BAR,
     escape,
     header_block,
     section_lead,
@@ -60,7 +61,7 @@ def _company_subheading(layout: CvLayout, exp: CvExperience) -> XShift:
             layout,
             [
                 f"<b>{escape(exp['company_name'])}</b>",
-                escape(exp.get("company_description", "")),
+                escape(exp.get("role", "")),
             ],
             ["", exp["date_range"]],
             [layout.sub_l1, layout.sub_l2],
@@ -94,12 +95,12 @@ def _projects_section(layout: CvLayout, cv: Cv) -> list:
 def _project_subheading(layout: CvLayout, proj: CvProject) -> XShift:
     left = f"<b>{escape(proj['project_name'])}</b>"
     if proj.get("skills"):
-        left += f" | <i>{escape(', '.join(proj['skills']))}</i>"
+        left += f" {_VERTICAL_BAR} <i>{escape(', '.join(proj['skills']))}</i>"
     return XShift(
         subheading_table(
             layout,
             [left],
-            [],
+            [""],
             [layout.project_l],
             [layout.project_r],
         ),

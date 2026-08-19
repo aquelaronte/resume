@@ -1,12 +1,8 @@
 from langchain.agents import create_agent
 from langchain_openai import ChatOpenAI
 
-from app.tools.read_user_facts import (
-    read_user_data,
-    read_user_experience,
-    read_user_projects,
-    read_user_skills,
-)
+from app.agents.resume_builder.tools.generate_cv import generate_cv
+from app.agents.resume_builder.tools.get_user_data import get_user_data
 
 SYSTEM_PROMPT = """\
 You are a CV tailoring agent. The user gives you a job description (JD). Your job is to
@@ -54,10 +50,7 @@ agent = create_agent(
     ),
     system_prompt=SYSTEM_PROMPT,
     tools=[
-        read_user_projects,
-        read_user_skills,
-        read_user_experience,
-        read_user_data,
         generate_cv,
+        get_user_data,
     ],
 )
