@@ -8,10 +8,12 @@ class CvExperience(TypedDict):
     role: str
     bullets: list[str]
 
+
 class CvProject(TypedDict):
     project_name: str
     skills: list[str]
     bullets: list[str]
+
 
 class Cv(TypedDict):
     name: str

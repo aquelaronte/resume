@@ -50,9 +50,7 @@ def section_lead(layout: CvLayout, title: str, first: Flowable) -> list:
 
 
 def name_block(layout: CvLayout, name: str) -> Flowable:
-    para = Paragraph(
-        f"<font name='{layout.bold12}'>{escape(name)}</font>", layout.name
-    )
+    para = Paragraph(f"<font name='{layout.bold12}'>{escape(name)}</font>", layout.name)
     return ShiftUp(para, 7.6)
 
 
@@ -60,7 +58,7 @@ def _contact_para(layout: CvLayout) -> Optional[Paragraph]:
     parts = []
     user_contact = get_user_contact()
 
-    phone = user_contact.get('phone')
+    phone = user_contact.get("phone")
     if phone:
         parts.append(escape(phone))
     email = user_contact.get("email")
@@ -73,9 +71,7 @@ def _contact_para(layout: CvLayout) -> Optional[Paragraph]:
         )
     github = user_contact.get("github")
     if github:
-        parts.append(
-            f'<a href="{github}"><u>{escape(_link_display(github))}</u></a>'
-        )
+        parts.append(f'<a href="{github}"><u>{escape(_link_display(github))}</u></a>')
     if not parts:
         return None
     return Paragraph(" | ".join(parts), layout.contact)
@@ -136,6 +132,7 @@ def subheading_table(
         )
     )
     return t
+
 
 def human_language_line(skills: list[str]) -> str:
     parts = []

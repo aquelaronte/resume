@@ -9,3 +9,8 @@ dependencies = [
     "langchain-openai>=1.4.1",
     "reportlab>=5.0.0",
 ]
+
+[dependency-groups]
+dev = [
+    "black>=26.5.1",
+]

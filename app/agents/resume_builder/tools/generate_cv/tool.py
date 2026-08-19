@@ -46,10 +46,7 @@ def _render(layout: CvLayout, story: list, out_path: Path) -> None:
 
 
 @tool
-def generate_cv(
-    cv: Cv,
-    tailored_to_company: str
-) -> str:
+def generate_cv(cv: Cv, tailored_to_company: str) -> str:
     """Generate a PDF CV from the given cv data, replicating the template.tex
     layout. The CV information must be passed explicitly. Returns the path to
     the generated PDF."""

@@ -1,5 +1,6 @@
 from typing import TypedDict
 
+
 class UserDescription(TypedDict):
     name: str
     description: str
@@ -7,6 +8,7 @@ class UserDescription(TypedDict):
     linkedin: str | None
     email: str | None
     phone: str | None
+
 
 class UserExperienceFeat(TypedDict):
     scope: str | None
@@ -16,6 +18,7 @@ class UserExperienceFeat(TypedDict):
     metric: str | None
     description: str | None
 
+
 class UserExperience(TypedDict):
     company_name: str
     company_description: str
@@ -24,12 +27,14 @@ class UserExperience(TypedDict):
     end_date: str
     feats: list[UserExperienceFeat]
 
+
 class UserProject(TypedDict):
     project_name: str
     time: str
     skills: list[str]
     description: str | None
     feats: list[str] | None
+
 
 class UserData(TypedDict):
     user: UserDescription
