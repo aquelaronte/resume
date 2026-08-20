@@ -1,6 +1,7 @@
 from langchain.agents import create_agent
 from langchain_openai import ChatOpenAI
-from langgraph.checkpoint.memory import InMemorySaver
+from langgraph.graph.state import BaseModel
+from pydantic import Field
 
 from app.agents.resume_builder.tools.generate_cv import generate_cv
 from app.agents.resume_builder.tools.get_user_data import get_user_data
@@ -21,7 +22,7 @@ You have three tools:
 2. `generate_cv` — renders a PDF from a CV object you construct and pass in, and returns
    the path to the generated PDF file. The CV object has: name, summary, experience
    (company_name, location, date_range, role, bullets), projects (project_name, skills,
-   bullets), and skills (a mapping of skill category to list of skill names). It also
+   bullets), and skills (a list of groups, each {category, items}). It also
    requires a `tailored_to_company` value.
 3. `read_cv` — extracts the text content of a previously generated CV PDF from a path
    (relative to the project root). Use it when you need to inspect the CV you produced,
@@ -50,6 +51,7 @@ You have three tools:
   feats). Include only projects relevant to the JD.
 - `skills`: only the categories and skill names that are relevant to the JD, ordered so
   the most relevant skills appear first. Keep the user's original skill names verbatim.
+  Represent each category as {"category": <category name>, "items": [<skill names>]}.
 
 ## Tailoring rules
 
@@ -76,6 +78,9 @@ You have three tools:
 Final output must be the path to the generated PDF file.
 """
 
+class ResumeBuilderResponse(BaseModel):
+    generated_cv: str = Field(description="Generated CV relative path (E.g. generated/acme/cv_2026-08-19.pdf)")
+
 resume_builder_agent = create_agent(
     model=ChatOpenAI(
         model="o4-mini",
@@ -86,4 +91,5 @@ resume_builder_agent = create_agent(
         get_user_data,
         read_cv,
     ],
+    response_format=ResumeBuilderResponse
 )

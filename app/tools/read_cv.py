@@ -1,6 +1,9 @@
+import logging
 from pathlib import Path
 from langchain.tools import tool
 from pypdf import PdfReader
+
+logger = logging.getLogger(__name__)
 
 
 @tool
@@ -18,6 +21,7 @@ def read_cv(cv_path: str):
     Returns:
         The full text extracted from the PDF, with a newline separating each page.
     """
+    logger.info("tool call: read_cv(cv_path=%r)", cv_path)
     path = Path(__file__).resolve().parents[2] / cv_path
 
     reader = PdfReader(path)
@@ -26,6 +30,7 @@ def read_cv(cv_path: str):
     for page in reader.pages:
         cv_text += page.extract_text() + "\n"
 
+    logger.info("tool result: read_cv(cv_path=%r) -> %d chars", cv_path, len(cv_text))
     return cv_text
 
 

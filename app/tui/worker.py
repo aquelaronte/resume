@@ -1,6 +1,8 @@
 from collections.abc import Callable
 from typing import Any
 
+from langchain_core.runnables import RunnableConfig
+
 from app.types.state import ExecutionState
 
 MAX_RESUME_BUILDER_RUNS = 4
@@ -42,32 +44,41 @@ def run_graph(
     try:
         from app.graph import graph
 
-        for chunk in graph.stream(state, stream_mode=TASK_TYPE):
+        run_config: RunnableConfig = {
+            "metadata": {
+                "app": "resume-tailor",
+                "job_posting": job_posting[:200],
+            },
+            "tags": ["resume-pipeline"],
+        }
+
+        for chunk in graph.stream(state, stream_mode=TASK_TYPE, config=run_config):
             if is_cancelled():
                 emit("cancelled", {})
                 return
 
-            if chunk.get("type") != TASK_TYPE:
+            # `tasks` stream mode yields raw TaskPayload / TaskResultPayload
+            # dicts. A start event carries `input`; a finish event carries
+            # `error`/`result`/`interrupts`.
+            if not isinstance(chunk, dict):
                 continue
-
-            data = chunk.get("data") or {}
-            name = data.get("name", "?")
+            name = chunk.get("name", "?")
             run = runs.get(name, 0) + 1
             runs[name] = run
 
-            if "result" in data or "error" in data:
+            if "result" in chunk or "error" in chunk:
                 # TaskResultPayload -> node finished.
                 if name == "resume_builder" and run > MAX_RESUME_BUILDER_RUNS:
                     stopped = True
                     break
-                result = data.get("result") or {}
+                result = chunk.get("result") or {}
                 final_state.update(result)
                 emit(
                     "task_finished",
                     {
                         "name": name,
                         "run": run,
-                        "error": data.get("error"),
+                        "error": chunk.get("error"),
                         "result": result,
                     },
                 )

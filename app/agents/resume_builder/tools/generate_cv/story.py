@@ -117,9 +117,10 @@ def _project_bullets(layout: CvLayout, proj: CvProject) -> list:
 
 
 def _skills_sections(layout: CvLayout, cv: Cv) -> list:
-    skills = cv["skills"]
     story = []
-    for group, group_skills in skills.items():
+    for skill in cv["skills"]:
+        group = skill["category"]
+        group_skills = skill["items"]
         line = f"<b>{escape(group)}</b>: {escape(', '.join(group_skills))}"
 
         story.append(Paragraph(line, layout.skill_line))

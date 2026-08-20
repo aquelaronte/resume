@@ -15,9 +15,14 @@ class CvProject(TypedDict):
     bullets: list[str]
 
 
+class CvSkill(TypedDict):
+    category: str
+    items: list[str]
+
+
 class Cv(TypedDict):
     name: str
     summary: str
     experience: list[CvExperience]
     projects: list[CvProject]
-    skills: dict[str, list[str]]
+    skills: list[CvSkill]

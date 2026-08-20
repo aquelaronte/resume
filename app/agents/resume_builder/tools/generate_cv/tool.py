@@ -1,3 +1,4 @@
+import logging
 from datetime import datetime
 from pathlib import Path
 
@@ -13,6 +14,8 @@ from app.agents.resume_builder.tools.generate_cv.story import build_story
 
 from .layout import CvLayout
 from .models.cv import Cv
+
+logger = logging.getLogger(__name__)
 
 
 def _output_path(output_dir: str) -> Path:
@@ -50,8 +53,17 @@ def generate_cv(cv: Cv, tailored_to_company: str) -> str:
     """Generate a PDF CV from the given cv data, replicating the template.tex
     layout. The CV information must be passed explicitly. Returns the path to
     the generated PDF."""
+    logger.info(
+        "tool call: generate_cv(tailored_to_company=%r, name=%r, %d exp entries, "
+        "%d projects)",
+        tailored_to_company,
+        cv.get("name"),
+        len(cv.get("experience", [])),
+        len(cv.get("projects", [])),
+    )
     layout = CvLayout()
     story = build_story(layout, cv)
     out_path = _output_path(f"generated/{tailored_to_company}")
     _render(layout, story, out_path)
+    logger.info("tool result: generate_cv() -> %s", out_path)
     return str(out_path)

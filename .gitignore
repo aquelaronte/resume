@@ -3,5 +3,6 @@ main.*
 !main.py
 generated
 .venv
+.env
 user_facts.json
 __pycache__

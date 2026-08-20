@@ -25,7 +25,10 @@ _TEST_CV: Cv = {
             "bullets": ["A sample project bullet demonstrating the layout."],
         }
     ],
-    "skills": {"Languages": ["Python", "Go"], "Tools": ["Git", "Docker"]},
+    "skills": [
+        {"category": "Languages", "items": ["Python", "Go"]},
+        {"category": "Tools", "items": ["Git", "Docker"]},
+    ],
 }
 
 
