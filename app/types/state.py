@@ -8,6 +8,7 @@ class ExecutionState(TypedDict):
         str | None
     )  # Generated CV relative path (E.g. generated/acme/cv_2026-08-19.pdf)
     should_retry: bool | None  # True if graph should start again from resume_builder
+    retries: int | None
 
     # ATS
     ats_score: float | None  # ATS score from 0.0 to 1.0

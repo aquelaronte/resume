@@ -2,7 +2,7 @@ from app.tools.read_cv import read_cv
 
 
 def build_reviewer_prompt(
-    job_posting: str, cv_path: str, ats_score: float | None
+    job_posting: str, cv_path: str, ats_score: float | None, retries: int | None
 ) -> str:
     cv_text = read_cv.invoke({"cv_path": cv_path})
 
@@ -11,6 +11,7 @@ def build_reviewer_prompt(
     )
 
     return (
+        f"#Retry {retries}"
         "Review the following CV against the job posting it was generated for. "
         "The CV has already passed ATS keyword screening.\n\n"
         f"##Job posting:\n{job_posting}\n\n"

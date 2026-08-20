@@ -8,7 +8,7 @@ def reviewer_node(state: ExecutionState) -> dict:
     assert generated_cv is not None
 
     prompt = build_reviewer_prompt(
-        state["job_posting"], generated_cv, state["ats_score"]
+        state["job_posting"], generated_cv, state["ats_score"], state["retries"]
     )
 
     result = ask_to_reviewer_llm(prompt=prompt)

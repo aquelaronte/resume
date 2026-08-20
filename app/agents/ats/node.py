@@ -1,5 +1,6 @@
 from app.agents.ats.helpers.build_prompt import build_ats_prompt
 from app.agents.ats.llm import ask_to_ats_llm
+from app.helpers.add_retry import add_retry
 from app.types.state import ExecutionState
 
 
@@ -18,4 +19,5 @@ def ats_node(state: ExecutionState) -> dict:
         "should_retry": True,
         "ats_score": result.ats_score,
         "missing_keywords": result.missing_keywords,
+        "retries": add_retry(state["retries"]),
     }

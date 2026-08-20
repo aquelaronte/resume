@@ -78,8 +78,12 @@ You have three tools:
 Final output must be the path to the generated PDF file.
 """
 
+
 class ResumeBuilderResponse(BaseModel):
-    generated_cv: str = Field(description="Generated CV relative path (E.g. generated/acme/cv_2026-08-19.pdf)")
+    generated_cv: str = Field(
+        description="Generated CV relative path (E.g. generated/acme/cv_2026-08-19.pdf)"
+    )
+
 
 resume_builder_agent = create_agent(
     model=ChatOpenAI(
@@ -91,5 +95,5 @@ resume_builder_agent = create_agent(
         get_user_data,
         read_cv,
     ],
-    response_format=ResumeBuilderResponse
+    response_format=ResumeBuilderResponse,
 )
